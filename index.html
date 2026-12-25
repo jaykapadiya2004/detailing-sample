@@ -5,114 +5,348 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Mobile detailing: sample website</title>
+<meta name="description" content="A sample website for a mobile car detailing business.">
+<meta property="og:title" content="Your sample detailing website">
+<meta property="og:description" content="Services, before and after, service area and quote requests in one place.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1612393266591-c32944e815c8?w=1200&h=630&q=75&fm=jpg&fit=crop">
+<meta name="theme-color" content="#030304">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Barlow is drawn from California plates and highway signs, so it suits a car business -->
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<!--
+Design read: showroom for car owners, dark photo-studio style. Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
+Real photos only. The name stands behind the car like a sign, so each business gets its own first screen.
+Black, so the page and the photos share one background. The quote form is pale: that is where you act.
+Yellow comes from the car in the first photo and marks the one thing to press.
+Archivo, stretched wide: echoes the wide lettering of car badges.
+-->
 <style>
-:root{--ink:#11181d;--paper:#f4f3ee;--towel:#ffd21f;--mute:#4d5960}
+:root{--ink:#030304;--carbon:#121416;--line:#2e3336;--fog:#b4bdc2;--paper:#e6e7e3;--accent:#f7b500;--pad:clamp(1.25rem,4vw,4rem);--gap:clamp(4.5rem,10vw,9rem)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font:400 1.0625rem/1.55 Barlow,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--ink)}
+body{font:400 1.0625rem/1.6 Archivo,Arial,sans-serif;color:#fff;background:var(--ink);-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:100%;object-fit:cover}
-h1,h2,h3{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;line-height:1;text-wrap:balance}
-h2{font-size:clamp(2rem,5vw,3.25rem)}
-a{color:inherit}
-:focus-visible{outline:3px solid #0b63ce;outline-offset:3px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-.note{background:var(--ink);color:#fff;font-size:.95rem;padding:.6rem 0}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0}
-.name{font:700 1.45rem/1.1 "Barlow Condensed",Arial,sans-serif}
-header nav{display:flex;gap:1.4rem}
-header nav a{text-decoration:none;font-weight:600;padding:.6rem 0}
-header nav a:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.4rem;background:var(--towel);color:var(--ink);font:600 1.0625rem Barlow,Arial,sans-serif;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ffe066}
-.hero{position:relative;min-height:min(78vh,680px);display:grid;align-items:end;color:#fff;background:#0d2430}
-.hero>img{position:absolute;inset:0}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,16,21,.9),rgba(8,16,21,.25) 75%)}
-.hero .wrap{position:relative;z-index:1;padding:7rem 0 3rem}
-h1{font-size:clamp(2.75rem,8.5vw,6rem);max-width:12ch}
-.hero p{font-size:1.2rem;max-width:44ch;margin:1rem 0 1.6rem}
-.services{padding:4.5rem 0;display:grid;grid-template-columns:1fr 1.5fr;gap:2rem 4rem}
-.services ul{list-style:none;padding:0;border-top:2px solid var(--ink)}
-.services li{font:600 clamp(1.5rem,3.4vw,2.2rem)/1.15 "Barlow Condensed",Arial,sans-serif;padding:.85rem 0;border-bottom:1px solid #b9beb9}
-.sub{color:var(--mute);margin-top:.9rem;max-width:46ch}
-.ba{background:var(--ink);color:#fff;padding:4rem 0 4.5rem}
-.ba .sub{color:#c4ccd0}
-.slide{position:relative;aspect-ratio:16/9;margin-top:1.8rem;overflow:hidden;--x:50%}
-.slide img{position:absolute;inset:0}
-.slide .dull{filter:grayscale(.65) brightness(.72) sepia(.35) contrast(.8) blur(.6px);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.slide i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:var(--towel)}
-.slide span{position:absolute;bottom:.8rem;background:var(--ink);padding:.2rem .7rem;font-weight:600}
-.slide span:first-of-type{left:.8rem}.slide span:last-of-type{right:.8rem}
-.ba input{width:100%;height:44px;accent-color:var(--towel);margin-top:.6rem}
-.shots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;padding-top:4.5rem}
-.shots img{height:clamp(200px,34vw,400px)}
-.book{padding:4.5rem 0 5rem;display:grid;grid-template-columns:1fr 1.2fr;gap:2rem 4rem}
-form{display:grid;gap:1.1rem}
-label{font-weight:600;display:grid;gap:.35rem}
-input[type=text],select{font:inherit;min-height:48px;padding:.6rem .8rem;border:1px solid #6d787e;border-radius:4px;background:#fff;color:var(--ink);width:100%}
-form .btn{justify-self:start}
-footer{border-top:1px solid #b9beb9;padding:1.6rem 0 2.2rem;color:var(--mute);font-size:.98rem}
-@media(max-width:760px){.services,.book{grid-template-columns:1fr;padding:3.25rem 0}.shots{grid-template-columns:1fr 1fr;padding-top:3.25rem}.shots img:first-child{grid-column:1/-1}header nav a:not(:last-child){display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3,.wide{font-stretch:125%;font-weight:600;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.6vw,4rem)}
+h3{font-size:1.25rem;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em}
+button,input,select{font:inherit;color:inherit}
+a[href],button,select,summary,label,input[type=radio],input[type=checkbox],input[type=range]{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pale :focus-visible{outline-color:#080a0b}
+.skip{position:absolute;left:-999px;z-index:20;background:#fff;color:#000;padding:.8rem 1rem}.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.6rem;border:0;border-radius:3px;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.14)}.btn:active{transform:translateY(2px)}
+.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.line:hover{background:#ffffff1f}
+.pale{background:var(--paper);color:var(--ink)}
+.lead{color:var(--fog);max-width:46ch;margin-top:1.1rem}.pale .lead{color:#454d52}
+.demo{font-size:.9375rem;color:var(--fog)}
+
+.note{background:var(--carbon);padding:.55rem var(--pad);font-size:.9375rem;display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;justify-content:space-between;align-items:center}
+.note a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header{position:sticky;top:0;z-index:10;background:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem var(--pad)}
+.wide.mark{font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.1;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.2rem)}
+nav a:not(.btn){text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 0 0 var(--accent);transition:box-shadow .15s}
+nav a:not(.btn):hover{box-shadow:0 3px 0 -1px var(--accent)}
+nav .btn{min-height:46px;padding:.6rem 1.2rem}
+#menu{display:none}
+
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(calc(100svh - 7.8rem),60vw);container-type:inline-size}
+.car{position:absolute;right:0;bottom:0;width:min(76%,calc((100svh - 8.5rem)*1.5));aspect-ratio:1.5}
+.car img{-webkit-mask:linear-gradient(90deg,#0000,#000 14% 90%,#0000),linear-gradient(0deg,#0000,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 14% 90%,#0000) intersect,linear-gradient(0deg,#0000,#000 16%)}
+/* the same photo again, cut along the roofline, so the name sits behind the car */
+.front{clip-path:polygon(-0.07% 100.00%,-0.07% 66.34%,9.19% 66.34%,11.18% 59.41%,15.81% 53.47%,23.74% 47.72%,26.79% 46.93%,29.56% 43.96%,31.42% 12.67%,34.85% 12.48%,35.12% 16.24%,36.04% 18.81%,36.84% 33.66%,36.71% 36.04%,38.96% 38.22%,42.26% 37.23%,47.55% 34.85%,53.51% 34.16%,67.79% 34.65%,76.12% 10.30%,81.42% 9.70%,81.68% 14.26%,84.46% 24.95%,86.18% 27.33%,82.61% 37.82%,87.90% 40.40%,92.53% 39.41%,95.04% 41.98%,95.17% 66.34%,100.07% 66.34%,100.07% 100.00%)}
+.sign{position:absolute;left:var(--pad);bottom:calc(min(76cqw,(100svh - 8.5rem)*1.5)/1.5*.75);width:max-content;font-size:calc(var(--fs,12)*1cqw);font-weight:800;font-stretch:125%;line-height:.72;letter-spacing:-.02em;white-space:nowrap}
+.sign b{display:block;font-weight:inherit}
+.pitch{position:relative;padding:2rem var(--pad) clamp(2rem,6vh,4rem);max-width:calc(var(--pad) + 33rem)}
+h1{font-size:clamp(1.8rem,2.8vw,3rem);max-width:25cqw}
+.pitch p{max-width:min(36ch,25cqw);margin:1.1rem 0 1.8rem;color:#d3d9dc}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+
+#services{padding:var(--gap) 0 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center}
+#services>div:first-child{padding:0 0 0 var(--pad);position:relative;z-index:1}
+#services h2{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.pick{margin:0}.pick label{position:relative;display:flex;align-items:center;min-height:56px;font-size:clamp(1.3rem,1.9vw,1.75rem);font-weight:600;font-stretch:115%;line-height:1.15;color:#98a2a7;transition:color .2s}
+.pick label:hover{color:#fff}.pick label:has(:checked){color:#fff}
+.pick span{padding:.35rem 0;background:linear-gradient(var(--accent) 0 0) 0 100%/0 3px no-repeat;transition:background-size .35s}
+.pick label:has(:checked) span{background-size:100% 3px}
+.pick input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
+.pick label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.info{margin-top:1.8rem;min-height:13.5rem;max-width:30rem}.info p{color:#d3d9dc}.info .covers{margin-top:.7rem;color:var(--fog);font-size:1rem}.info .btn{margin-top:1.4rem}
+.info .btn[aria-pressed=true]{background:#fff}
+.shots{position:relative;aspect-ratio:1.5;overflow:hidden}
+.shots img{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1),visibility .5s}
+.shots img.on{opacity:1;visibility:visible;transform:none}
+
+#results{padding:var(--gap) 0}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;padding:0 var(--pad)}
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.6rem,1.2vw,1.1rem);padding:clamp(2.5rem,5vw,4.5rem) var(--pad) 0}
+.work button{border:0;padding:0;background:var(--carbon);overflow:hidden;border-radius:3px;height:clamp(13rem,29vw,28rem);grid-column:span 5}
+.work button:nth-child(4n+1),.work button:nth-child(4n){grid-column:span 7}
+.work img{transition:transform .5s}.work button:hover img{transform:scale(1.035)}
+.work+.demo{padding:1rem var(--pad) 0}
+dialog{border:0;padding:0;background:var(--ink);color:#fff;margin:auto;width:min(94vw,1300px);max-height:92svh;border-radius:3px}
+dialog::backdrop{background:#000d}
+dialog img{height:auto;max-height:74svh;object-fit:contain}
+dialog span{display:flex;gap:.6rem}
+dialog div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;padding:1rem}
+
+.say{padding:var(--gap) var(--pad);min-height:80svh;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.say p{font-size:clamp(2rem,6.2vw,6.4rem);line-height:1.02;max-width:17ch}.say footer{color:var(--fog)}
+#area{display:grid;grid-template-columns:1fr 1.5fr;align-items:stretch}
+#area>div:first-child{padding:var(--gap) var(--pad)}
+.towns{list-style:none;padding:0;margin:2rem 0;font-size:clamp(1.3rem,2.2vw,2rem)}
+.towns li{padding:.35rem 0}
+.map{position:relative;min-height:26rem;background:var(--carbon);overflow:hidden}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.88);pointer-events:none}
+
+#quote{padding:var(--gap) var(--pad)}
+.q{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:clamp(2rem,4vw,3.5rem);align-items:start}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:2.4rem}
+legend{font-weight:700;font-size:1.25rem;font-stretch:112%;padding:0 0 .9rem}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.opts label{position:relative;display:flex;align-items:center;gap:.65rem;min-height:52px;padding:.7rem 1.1rem;border:1.5px solid #6a7378;border-radius:3px;font-weight:600;background:#fff}
+.opts label:hover{border-color:var(--ink)}
+.opts label:has(:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.4rem;font-weight:600}
+.field input,.field select{width:100%;min-height:52px;padding:.7rem .9rem;border:1.5px solid #6a7378;border-radius:3px;background:#fff;font-weight:400}
+.err{color:#a3170b;font-weight:600;margin-top:.7rem}.err:empty{display:none}
+.card{position:sticky;top:6rem;background:var(--ink);color:#fff;border-radius:3px;padding:1.8rem;border-top:6px solid var(--accent)}
+.card dl{margin:1.4rem 0}
+.card dl div{display:grid;grid-template-columns:6.2rem 1fr;gap:1rem;padding:.75rem 0;border-top:1px solid var(--line)}
+.card dt{color:var(--fog)}.card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.card .btn{width:100%}
+.card :focus-visible{outline-color:var(--accent)}
+#done{margin-top:1.2rem}#done p{margin-bottom:1rem}
+#done blockquote{margin:0 0 1rem;padding:1rem;background:var(--carbon);overflow-wrap:anywhere;user-select:all}
+
+#questions{padding:var(--gap) var(--pad);display:grid;grid-template-columns:1fr 1.6fr;gap:2rem 5vw}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:1.5rem;padding:1.3rem 0;font-weight:600;font-size:1.2rem;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.6rem;line-height:1;color:var(--accent)}details[open] summary:after{content:"\2212"}
+summary:hover{color:var(--accent)}
+details p{color:var(--fog);max-width:60ch;padding-bottom:1.6rem}
+
+.end{position:relative;isolation:isolate;min-height:min(92svh,56rem);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.end>img{position:absolute;inset:0;z-index:-1;object-position:50% 60%;filter:brightness(1.35)}
+.end:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080a0bf0,#080a0b33 45%,#080a0bd9 78%)}
+.end>div{padding:var(--gap) var(--pad) 2rem}
+.end h2{max-width:14ch;font-size:clamp(2.2rem,6vw,5.6rem)}
+.end .line{background:var(--ink)}
+.end .acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.end>footer{padding:2rem var(--pad);display:flex;flex-wrap:wrap;gap:.6rem 3rem;justify-content:space-between}
+.end>footer p{max-width:62ch;color:#d3d9dc;font-size:.9375rem}
+.dock{display:none}
+
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.car img{animation:lights 1.6s ease-out both}
+@keyframes lights{0%{filter:brightness(0)}30%{filter:brightness(.35)}38%{filter:brightness(.12)}100%{filter:none}}
+.sign b{animation:raise 1.1s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes raise{from{transform:translateY(70%);opacity:0}}
+.sign{animation:lift linear both;animation-timeline:scroll();animation-range:0 90svh}
+@keyframes lift{to{transform:translateY(-22%)}}
+.shots{animation:light linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+@keyframes light{from{filter:brightness(.08)}}
+#services label,.towns li,details{animation:come linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes come{from{opacity:.15;transform:translateY(28px)}}
+.say span{animation:lit linear both;animation-timeline:view();animation-range:cover calc(18% + var(--i)*2%) cover calc(26% + var(--i)*2%)}
+@keyframes lit{from{color:#5d666b}}
+.work button{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes open{from{clip-path:inset(22% 14% 0 14%)}}
+.work img{animation:drift linear both;animation-timeline:view()}
+@keyframes drift{from{object-position:50% 20%}to{object-position:50% 80%}}
+.end>img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+@keyframes rise{from{transform:scale(1.18)}}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:1000px){
+#menu{display:inline-flex}
+nav{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:.5rem var(--pad) 1.5rem;border-bottom:1px solid var(--line)}
+nav.open{display:flex}
+nav a:not(.btn){min-height:54px;font-size:1.2rem;border-bottom:1px solid var(--line)}nav .btn{margin-top:1.2rem}
+.q,#questions,#area{grid-template-columns:1fr}
+#services{grid-template-columns:1fr}#services>div:first-child{padding-right:var(--pad)}.shots{order:-1;margin-bottom:2rem}.info{min-height:0}
+#area>div:first-child{padding-bottom:2.5rem}
+.hero{min-height:0}.car{position:relative;width:136%;margin:2.5rem 0 0 -20%;right:auto}.front{position:absolute!important;top:0;margin-top:2.5rem}
+.sign{top:0;bottom:auto;z-index:0;height:calc(2.5rem + 136cqw/1.5*.15);display:flex;align-items:flex-end}
+.pitch{margin-top:-2%;padding-top:0;padding-bottom:1.6rem}.pitch .btn{flex:1}h1{font-size:clamp(1.9rem,5vw,2.8rem)}h1,.pitch p{max-width:none}
+.card{position:static}
+}
+@media(max-width:760px){
+.pick label{min-height:50px}
+.work button,.work button:nth-child(n){grid-column:span 6;height:44vw}.work button:nth-child(1),.work button:nth-child(4){grid-column:1/-1;height:58vw}
+.dock{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid var(--line);transition:transform .2s}
+.dock.off{transform:translateY(100%);visibility:hidden}
+.dock .btn{padding-inline:.5rem}
+.end>footer{padding-bottom:6.5rem}
+}
+@media(max-width:420px){.two{grid-template-columns:1fr}.card{padding:1.3rem}}
 </style>
 </head>
 <body>
-<p class="note"><span class="wrap" style="display:block">Sample design by Jay Kapadiya. This is not an official website.</span></p>
-<div class="wrap"><header><span class="name" data-name></span>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#book">Book</a></nav></header></div>
-<main>
-<section class="hero">
-<img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1800&q=75&auto=format&fit=crop" width="1800" height="1000" fetchpriority="high" alt="Machine polishing the hood of a blue car">
-<div class="wrap"><h1>A cleaner car, at your door.</h1>
-<p><span data-name></span> brings mobile detailing to <span data-area></span>.</p>
-<a class="btn" href="#book">Book a detail</a></div>
-</section>
-<section class="services wrap" id="services"><div><h2>Services</h2><p class="sub" data-extra></p></div><ul data-services></ul></section>
-<section class="ba" id="work"><div class="wrap"><h2>See the difference</h2>
-<p class="sub">Demo image. Your own before and after photos go here.</p>
-<div class="slide"><img loading="lazy" width="1600" height="900" src="https://images.unsplash.com/photo-1508974239320-0a029497e820?w=1600&q=75&auto=format&fit=crop" alt="Red sports car with clean, glossy paint"><img class="dull" loading="lazy" width="1600" height="900" src="https://images.unsplash.com/photo-1508974239320-0a029497e820?w=1600&q=75&auto=format&fit=crop" alt=""><i></i><span>Before</span><span>After</span></div>
-<input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div></section>
-<section class="shots wrap" aria-label="Photo gallery">
-<img loading="lazy" width="1000" height="700" src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=1000&q=75&auto=format&fit=crop" alt="Car covered in soap during a wash">
-<img loading="lazy" width="600" height="700" src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=700&q=75&auto=format&fit=crop" alt="Brushing a tire clean">
-<img loading="lazy" width="600" height="700" src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?w=700&q=75&auto=format&fit=crop" alt="Cleaning a car dashboard">
-</section>
-<section class="book wrap" id="book"><div><h2>Book a detail</h2><p class="sub">Fill this in and we'll copy your request, then open Instagram so you can paste and send it.</p></div>
-<form><label>Your vehicle<input type="text" name="car" placeholder="Year, make and model" required maxlength="80"></label>
-<label>Service<select name="service"></select></label>
-<label>Best day<input type="text" name="day" placeholder="For example, Saturday morning" required maxlength="60"></label>
-<button class="btn">Copy and open Instagram</button><p role="status"></p></form></section>
+<a class="skip" href="#main">Skip to content</a>
+<p class="note"><span>Sample design for <span data-name></span> by Jay Kapadiya. Not the official website.</span><a href="https://ig.me/m/j_kapadiya" target="_blank" rel="noopener">Message Jay about this design</a></p>
+<header id="bar">
+<a class="wide mark" href="#main" data-name></a>
+<button class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#results">Work</a><a href="#area">Area</a><a href="#questions">Questions</a><a class="btn" href="#quote">Get a quote</a></nav>
+</header>
+
+<main id="main">
+<section class="hero"><div class="car"><img src="https://images.unsplash.com/photo-1612393266591-c32944e815c8?w=2000&h=1334&fit=crop&q=80&auto=format" width="2000" height="1334" fetchpriority="high" alt="Yellow Lamborghini Aventador with its doors up, on black"></div>
+<p class="sign" aria-hidden="true"><b></b></p>
+<div class="car front"><img src="https://images.unsplash.com/photo-1612393266591-c32944e815c8?w=2000&h=1334&fit=crop&q=80&auto=format" width="2000" height="1334" alt=""></div>
+<div class="pitch"><h1>A studio finish, in your own driveway.</h1><p><span data-name></span> comes to you in <span data-area></span>. <span data-extra></span></p><div class="acts"><a class="btn" href="#quote">Get a quote</a><a class="btn line" href="#services">See services</a></div></div></section>
+
+<section id="services"><div><h2>Pick a service</h2><fieldset class="pick" id="pick" aria-label="Services"></fieldset><div class="info" id="info" aria-live="polite"><p></p><p class="covers"></p><button type="button" class="btn"></button></div></div><div class="shots" id="shots"></div></section>
+
+<section class="pale" id="quote"><h2>Get a quote</h2><p class="lead">Your request opens in Instagram, ready to paste and send.</p>
+<form class="q" id="q" novalidate><div>
+<fieldset><legend>Your vehicle</legend><div class="opts" id="sizes"></div></fieldset>
+<fieldset id="fs"><legend>What it needs</legend><div class="opts" id="needs"></div><p class="err" role="alert" id="e1"></p></fieldset>
+<fieldset><legend>Anything we should know?</legend><div class="opts" id="extras"></div></fieldset>
+<fieldset><legend>The details</legend><div class="two">
+<label class="field">Make, model and color<input name="car" maxlength="60" autocomplete="off" aria-describedby="e2"></label>
+<label class="field">ZIP code<input name="zip" maxlength="10" autocomplete="postal-code"></label>
+<label class="field">Best day<input name="day" type="date"></label>
+<label class="field">Best time<select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label></div><p class="err" role="alert" id="e2"></p></fieldset>
+</div>
+<aside class="card" aria-label="Your request"><h3>Your request</h3><dl id="sum"></dl><button class="btn">Copy and open Instagram</button><div id="done" role="status"></div></aside>
+</form></section>
+
+<section id="results"><div class="rhead"><h2>Recent work</h2><p class="demo">Stock photos. Your latest jobs from Instagram go here.</p></div><div class="work" id="work"></div></section>
+
+<section class="say" aria-label="Customer review"><p class="wide" id="say">Your best customer review goes here, in their own words.</p><footer>[Customer name], [their car]. Real Google reviews only.</footer></section>
+
+<section id="area"><div><h2>Where we go</h2><ul class="towns wide" data-towns></ul><p class="lead">Not sure if you're in range? Send your ZIP code with your quote request.</p></div><div class="map"><iframe loading="lazy" tabindex="-1" title="Map of the service area" data-map></iframe></div></section>
+
+<section id="questions"><h2>Good to know</h2><div id="faq"></div></section>
 </main>
-<footer><div class="wrap">Sample made by Jay Kapadiya for <span data-name></span>. Photos from Unsplash. Not published by or affiliated with the business.</div></footer>
+
+<div class="end"><img loading="lazy" width="1600" height="1067" src="https://images.unsplash.com/photo-1623575398807-ff30453553a9?w=2000&q=75&auto=format" alt="Low supercar outlined by a single light">
+<div><h2>Tell us what you drive.</h2><div class="acts"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-ig target="_blank" rel="noopener">Message on Instagram</a></div></div>
+<footer><strong class="wide" data-name></strong><p>Sample made by Jay Kapadiya. Not published by or affiliated with the business. Photos from Unsplash. Cars and brands shown are not connected to the business. Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></footer></div>
+<div class="dock"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-ig target="_blank" rel="noopener">Message</a></div>
+<dialog id="box" aria-label="Photo"><img width="1600" height="1067" alt=""><div><p></p><span><button class="btn line" data-step="-1">Previous</button> <button class="btn line" data-step="1">Next</button> <button class="btn" data-close>Close</button></span></div></dialog>
+
 <script>
+const S={
+interior:["Interior detailing","Seats, carpets, dash and door panels, cleaned by hand.","Vacuuming, wiping down plastics, cleaning glass, and treating leather or fabric."],
+exterior:["Exterior detailing","A careful hand wash that lifts grit off before anything touches the paint.","Foam, hand wash, wheels and tires, drying, and a protective finish."],
+both:["Interior and exterior detailing","Inside and out in one visit, so the whole car is done together.","A hand wash, wheels, glass, vacuuming, and wiping down the cabin."],
+mobile:["Mobile detailing","The whole detail happens where your car is parked.","Your choice of interior or exterior work, done on site."],
+full:["Full detail","The complete reset, inside and out. Popular before a sale or a long trip.","A hand wash, wheels, glass, carpets, seats and trim."],
+ceramic:["Ceramic coating","A liquid coating that bonds to the paint. Water beads off and washing gets easier.","Washing, decontaminating and polishing the paint first, then applying the coating."],
+correction:["Paint correction","Machine polishing that removes swirl marks and light scratches, instead of hiding them.","Paint inspection under a light, a test spot, then polishing panel by panel."],
+tint:["Window tinting","Film that cuts glare and heat. Legal darkness depends on your state.","Cleaning the glass, cutting film to fit, and smoothing out the edges."],
+leather:["Leather conditioning","Cleaning first, then conditioner, so the leather stays soft and doesn't dry out.","Seats, steering wheel, armrests and door panels."],
+pressure:["Pressure washing","Loosens mud and road grime from places a cloth can't reach.","Wheel wells, lower panels and other built-up areas."],
+steam:["Steam cleaning","Heat loosens grime in vents, seams and cup holders with very little water.","Vents, seams, consoles, seats and carpets."],
+stain:["Stain removal","Spills on seats and carpet, treated by the type of stain.","Spot testing, treating the stain, then extracting it."],
+odor:["Odor removal","Finds and cleans the source of the smell, so it isn't just covered up.","Carpets, seats, vents and the cabin filter area."],
+carpet:["Carpet cleaning","Mud, salt and spills lifted out of the carpet and mats.","Vacuuming, brushing, shampoo and extraction."],
+polish:["Wheel polish","Brake dust off and the shine back on.","Wheel faces, barrels, lug nuts and tires."],
+maintenance:["Maintenance plans","Regular visits that keep a detailed car looking detailed.","A repeat wash and interior tidy on a schedule that suits you."],
+deep:["Deep cleaning","For cars that have gone a while, or carry kids, dogs or work gear.","Seams, vents, seat rails, carpets and stains."]};
 // Only businesses listed here can appear, so nobody can put other names on this page.
+// name, area, instagram, towns, map [lon,lat,spread], services, extra line
 const B={
-savoie:["Savoie Detailing","Cypress and Waco, TX","savoiedetailing",["Interior detailing","Exterior detailing","Full detail"]],
-vinh:["Vinh Mobile Detailing","Atlanta, GA","vinh_mobile_detailing",["Interior and exterior detailing","Ceramic coating","Paint correction","Window tinting"]],
-orthox:["Orthox Auto Detailing","Atlanta, GA","orthox_detailing",["Interior deep clean","Exterior detailing","Paint correction"],"Mobile service or drop-off."],
-rollup:["Roll Up Mobile Detailing","Orlando, FL","roll_up_mobile_detailing",["Ceramic coating","Paint correction","Interior and exterior detailing"]],
-immaculate:["Immaculate Mobile Detailing","Tampa Bay, FL","immaculatedetailing727",["Interior detailing","Exterior detailing","Leather conditioning","Pressure washing"]],
-neongleam:["Neon Gleam Detailing","Michigan","neongleam_detailing",["Interior and exterior detailing","Steam cleaning","Stain removal","Odor removal"]],
-reeks:["Reeks Auto Detailing","Columbus, OH","reeksautodetailing",["Interior detailing","Carpet cleaning","Mobile detailing"],"Refer a friend and get 25% off your next detail. A $50 deposit holds your booking."],
-jjs:["JJ's Auto Care","San Antonio, TX","jjsautocaretx",["Ceramic coating","Paint correction","Wheel polish","Interior and exterior detailing"]],
-excellence:["Excellence Detailing","San Antonio, TX","autocraft.excellence",["Interior detailing","Full details","Maintenance plans"],"We come to your home, office or parking lot."],
-zyren:["Zyren Mobile Auto Detailing","Chicago, IL","zyrendetailing",["Interior detailing","Exterior detailing","Deep cleaning"]]};
+savoie:["Savoie Detailing","Cypress and Waco, TX","savoiedetailing",["Cypress","Waco"],[-96.4,30.75,1.1],["interior","exterior","full"]],
+vinh:["Vinh Mobile Detailing","Atlanta, GA","vinh_mobile_detailing",["Atlanta"],[-84.388,33.749,.4],["both","ceramic","correction","tint"]],
+orthox:["Orthox Auto Detailing","Atlanta, GA","orthox_detailing",["Atlanta"],[-84.388,33.749,.4],["interior","exterior","correction"],"We come to you, or you can drop the car off."],
+rollup:["Roll Up Mobile Detailing","Orlando, FL","roll_up_mobile_detailing",["Orlando"],[-81.379,28.538,.4],["ceramic","correction","both"]],
+immaculate:["Immaculate Mobile Detailing","Tampa Bay, FL","immaculatedetailing727",["Tampa Bay"],[-82.6,27.87,.45],["interior","exterior","leather","pressure"]],
+neongleam:["Neon Gleam Detailing","Michigan","neongleam_detailing",["Troy","Sterling Heights","Clinton","Shelby"],[-83,42.61,.32],["both","steam","stain","odor"]],
+reeks:["Reeks Auto Detailing","Columbus, OH","reeksautodetailing",["Columbus"],[-82.999,39.961,.4],["interior","carpet","mobile"],"Refer a friend and get 25% off your next detail. A $50 deposit holds your booking."],
+jjs:["JJ's Auto Care","San Antonio, TX","jjsautocaretx",["San Antonio"],[-98.494,29.424,.4],["ceramic","correction","polish","both"]],
+excellence:["Excellence Detailing","San Antonio, TX","autocraft.excellence",["San Antonio"],[-98.494,29.424,.4],["interior","full","maintenance"],"We come to your home, office or parking lot."],
+zyren:["Zyren Mobile Auto Detailing","Chicago, IL","zyrendetailing",["Chicago","Chicagoland"],[-87.75,41.86,.45],["interior","exterior","deep"]]};
 const k=new URLSearchParams(location.search).get("for");
-const [name,area,ig,services,extra]=Object.hasOwn(B,k)?B[k]:["Your Detailing Business","your area","",["Interior detailing","Exterior detailing","Ceramic coating","Paint correction"]];
-const $=s=>document.querySelector(s);
-document.title=name+": sample website";
-document.querySelectorAll("[data-name]").forEach(e=>e.textContent=name);
-$("[data-area]").textContent=area;$("[data-extra]").textContent=extra||"We come to you.";
-for(const s of services){const li=document.createElement("li");li.textContent=s;$("[data-services]").append(li);$("select").append(new Option(s))}
-$("input[type=range]").oninput=e=>$(".slide").style.setProperty("--x",e.target.value+"%");
-$("form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),out=$("[role=status]");
-const msg=`Hi ${name}, I'd like to book: ${f.get("service")}. Vehicle: ${f.get("car")}. Best day: ${f.get("day")}.`;
-if(!ig){out.textContent="This demo has no Instagram account connected. Your request: "+msg;return}
-const w=window.open("https://ig.me/m/"+ig,"_blank");
-try{await navigator.clipboard.writeText(msg);out.textContent="Copied. Paste it into the Instagram chat."}catch{out.textContent="Copy this into the Instagram chat: "+msg}
-if(w)w.opener=null};
+const [name,area,ig,towns,map,keys,extra]=Object.hasOwn(B,k)?B[k]:["Your Detailing Business","your area","",["Your city"],[-98.5,39.8,22],["interior","exterior","ceramic","correction"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const pic=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format`;
+const photo=(id,alt,w)=>el("img",{loading:"lazy",width:w,height:Math.round(w/1.5),src:pic(id,w),alt});
+const sizes=["Sedan or coupe","SUV","Truck","Van"],extras=["Pet hair","Stains","Strong smell","Scratches or swirls"];
+
+document.title=`${name} | Mobile detailing in ${area} (sample)`;
+$$("[data-name]").forEach(e=>e.textContent=name);
+$("[data-area]").textContent=area;$("[data-extra]").textContent=extra||"Tell us about the car and we'll reply with a price.";
+$("[data-towns]").append(...towns.map(t=>el("li",{textContent:t})));
+const [lon,lat,d]=map;$("[data-map]").src=`https://www.openstreetmap.org/export/embed.html?bbox=${lon-d},${lat-d*.7},${lon+d},${lat+d*.7}&layer=mapnik`;
+$$("[data-ig]").forEach(a=>ig?a.href="https://ig.me/m/"+ig:a.remove());
+
+/* services: choose a name, see it on the car */
+const V={aston:["1502014335594-c026800f24ee","Brown leather interior of a sports car"],silver:["1606106931154-e644430401aa","Silver Lamborghini Aventador from the side"],huracan:["1552176625-e47ff529b595","Dark Lamborghini Huracan in low light"],merc:["1574124282542-3de3564a63a0","Gray Mercedes convertible under a studio light"],rain:["1508974576580-36a2f92ad3bc","Water beading on a red McLaren"],polish:["1780558852671-e47265577239","Machine polishing a dark hood"],glass:["1789905386396-0856c1fd8ade","Side window of a black car"],seat:["1760689038007-15d30c636eee","Black leather McLaren seat"],spray:["1689182360215-8b124a5b21be","Rinsing a red sports car"],classic:["1780011233561-0e42fa92db70","Clean dashboard and black leather seat"],red:["1797975040185-f348fd640ac1","Red leather sports car seat"],sport:["1797952490446-a2e753574226","Black sports seats"],gold:["1693860629019-b902af3654df","Gold wheel on a dark car"]};
+const PIC={interior:"aston",exterior:"silver",both:"silver",mobile:"merc",full:"huracan",ceramic:"rain",correction:"polish",tint:"glass",leather:"seat",pressure:"spray",steam:"classic",stain:"red",odor:"sport",carpet:"sport",polish:"gold",maintenance:"merc",deep:"classic"};
+const need=t=>$(`#needs [value="${t}"]`),add=$("#info button");let now=0;
+keys.forEach((key,i)=>{
+ $("#pick").append(el("label",{},el("input",{type:"radio",name:"service",checked:!i,onchange:()=>pick(i)}),el("span",{textContent:S[key][0]})));
+ $("#shots").append(el("img",{loading:"lazy",width:1600,height:1067,src:`https://images.unsplash.com/photo-${V[PIC[key]][0]}?w=1600&h=1067&fit=crop&q=75&auto=format`,alt:V[PIC[key]][1]}))});
+function pick(i){now=i;const [,text,covers]=S[keys[i]],p=$$("#info p");p[0].textContent=text;p[1].textContent="Usually covers: "+covers;$$("#shots img").forEach((m,j)=>m.classList.toggle("on",i===j));label()}
+function label(){const on=need(S[keys[now]][0]).checked;add.setAttribute("aria-pressed",on);add.textContent=on?"Added to your quote":"Add to my quote"}
+add.onclick=()=>{const c=need(S[keys[now]][0]);c.checked=!c.checked;sum()};
+/* quote form */
+const opt=(type,n,v,on)=>el("label",{},el("input",{type,name:n,value:v,checked:on}),v);
+$("#sizes").append(...sizes.map((s,i)=>opt("radio","size",s,!i)));
+$("#needs").append(...keys.map(x=>opt("checkbox","need",S[x][0],false)));
+$("#extras").append(...extras.map(x=>opt("checkbox","extra",x,false)));
+const q=$("#q"),today=new Date();
+q.day.min=new Date(today-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const read=()=>{const f=new FormData(q),day=f.get("day");return[["Vehicle",[f.get("size"),f.get("car").trim()].filter(Boolean).join(", ")],["Service",f.getAll("need").join(", ")],["Notes",f.getAll("extra").join(", ")],["When",[day&&new Date(day+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}),f.get("time")].filter(Boolean).join(", ")],["ZIP code",f.get("zip").trim()]]};
+function sum(){$("#sum").replaceChildren(...[...read(),["Price","[Your prices can show here]"]].map(([a,b])=>el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b||"Not added"}))));$("#done").replaceChildren();label();if(q.querySelector("[name=need]:checked"))$("#e1").textContent="";if(q.car.value.trim()){$("#e2").textContent="";q.car.removeAttribute("aria-invalid")}}
+q.oninput=sum;
+pick(0);sum();
+q.onsubmit=async e=>{e.preventDefault();
+ const any=q.querySelector("[name=need]:checked"),car=q.car.value.trim();
+ $("#e1").textContent=any?"":"Pick at least one service.";$("#e2").textContent=car?"":"Add your make and model so we can quote.";
+ car?q.car.removeAttribute("aria-invalid"):q.car.setAttribute("aria-invalid","true");
+ if(!any||!car){(any?q.car:q.need[0]||q.need).focus();return}
+ const msg=`Hi ${name}, I'd like a quote. `+read().filter(r=>r[1]).map(r=>r.join(": ")).join(". ")+".";
+ const copy=navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>1,()=>0):0;
+ if(ig)window.open("https://ig.me/m/"+ig,"_blank","noopener");
+ const ok=await copy;
+ $("#done").replaceChildren(el("p",{textContent:ok?"Copied. Paste this into the Instagram chat and send it:":"We couldn't copy it for you. Select this and paste it into the chat:"}),el("blockquote",{textContent:msg}),ig?el("a",{className:"btn line",href:"https://ig.me/m/"+ig,target:"_blank",rel:"noopener",textContent:"Open the chat again"}):"");
+};
+/* questions: only the ones that fit this business's services */
+const has=(...x)=>x.some(i=>keys.includes(i));
+[[1,"How should I get the car ready?","Take out valuables, child seats and anything loose. Park with enough room to open every door."],
+[has("ceramic"),"Will ceramic coating stop scratches?","No. It helps against dirt, water spots and sun, and makes washing easier. It won't stop rock chips or deep scratches."],
+[has("ceramic")&&has("correction"),"Do I need paint correction before a coating?","If the paint has swirls, yes. A coating locks in whatever is underneath, so the polishing comes first."],
+[has("interior","both","mobile","full","deep","stain"),"Will every stain come out?","Most fresh spills do. Dye transfer, burns and old stains may only fade, so send a photo and ask first."],
+[has("tint"),"How dark can the tint be?","That depends on your state and on which window it is. Ask before you choose a shade."],
+[has("leather"),"How often should leather be conditioned?","A few times a year suits most cars, and more often if it sits in the sun."],
+[1,"How long does it take?","A regular detail usually takes a few hours. Paint correction or coating can take a day or more."]
+].filter(x=>x[0]).forEach(([,a,b])=>$("#faq").append(el("details",{},el("summary",{textContent:a}),el("p",{textContent:b}))));
+/* gallery */
+const G=[["1693860629019-b902af3654df","Gold wheel on a dark car"],["1708805282683-50a060eba80f","Brushing a tire clean"],["1780558852670-3f49298ecc1f","Machine polishing a hood"],["1508974576580-36a2f92ad3bc","Water beading on a red McLaren"]];
+const box=$("#box");let at=0;
+const show=i=>{at=(i+G.length)%G.length;const im=box.querySelector("img");im.src=pic(G[at][0],1600);im.alt=G[at][1];box.querySelector("p").textContent=`${G[at][1]} (stock photo)`};
+G.forEach(([id,alt],i)=>{const b=el("button",{type:"button",onclick:()=>{show(i);box.showModal()}},photo(id,alt,1100));b.setAttribute("aria-label","Enlarge photo: "+alt);$("#work").append(b)});
+box.onclick=e=>{const s=e.target.dataset.step;if(s)show(at+ +s);else if(e.target===box||"close" in e.target.dataset)box.close()};
+box.onkeydown=e=>{if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)};
+/* review words light up one by one */
+const say=$("#say");say.replaceChildren(...say.textContent.split(" ").flatMap((w,i)=>{const x=el("span",{textContent:w});x.style.setProperty("--i",i);return[x," "]}));
+/* the name behind the car, sized to fit */
+const sign=$(".sign"),short=name.replace(/\b(Mobile|Auto|Detailing|Care|Business)\b/g,"").replace(/\s+/g," ").trim().toUpperCase();
+sign.firstChild.textContent=short;
+const fit=()=>sign.style.setProperty("--fs",Math.min(19,(innerWidth>1000?90:86)*parseFloat(getComputedStyle(sign).fontSize)/sign.offsetWidth));
+fit();document.fonts.ready.then(fit);new ResizeObserver(fit).observe(sign);addEventListener("resize",fit);
+/* menu, dock */
+const menu=$("#menu"),nav=$("#nav"),toggle=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expanded",o);menu.textContent=o?"Close":"Menu"};
+menu.onclick=()=>toggle(!nav.classList.contains("open"));
+nav.onclick=e=>{if(e.target.closest("a"))toggle(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){toggle(false);menu.focus()}});
+const seen=new Set();const dockIO=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));$(".dock").classList.toggle("off",seen.size>0)},{rootMargin:"-100px 0px -90px"});
+[".hero","#quote",".end"].forEach(s=>dockIO.observe($(s)));
 </script>
 </body>
 </html>
