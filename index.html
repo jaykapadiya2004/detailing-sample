@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mobile detailing: sample website</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Barlow is drawn from California plates and highway signs, so it suits a car business -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#11181d;--paper:#f4f3ee;--towel:#ffd21f;--mute:#4d5960}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.55 Barlow,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid #0b63ce;outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.note{background:var(--ink);color:#fff;font-size:.95rem;padding:.6rem 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0}
+.name{font:700 1.45rem/1.1 "Barlow Condensed",Arial,sans-serif}
+header nav{display:flex;gap:1.4rem}
+header nav a{text-decoration:none;font-weight:600;padding:.6rem 0}
+header nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.4rem;background:var(--towel);color:var(--ink);font:600 1.0625rem Barlow,Arial,sans-serif;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffe066}
+.hero{position:relative;min-height:min(78vh,680px);display:grid;align-items:end;color:#fff;background:#0d2430}
+.hero>img{position:absolute;inset:0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,16,21,.9),rgba(8,16,21,.25) 75%)}
+.hero .wrap{position:relative;z-index:1;padding:7rem 0 3rem}
+h1{font-size:clamp(2.75rem,8.5vw,6rem);max-width:12ch}
+.hero p{font-size:1.2rem;max-width:44ch;margin:1rem 0 1.6rem}
+.services{padding:4.5rem 0;display:grid;grid-template-columns:1fr 1.5fr;gap:2rem 4rem}
+.services ul{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.services li{font:600 clamp(1.5rem,3.4vw,2.2rem)/1.15 "Barlow Condensed",Arial,sans-serif;padding:.85rem 0;border-bottom:1px solid #b9beb9}
+.sub{color:var(--mute);margin-top:.9rem;max-width:46ch}
+.ba{background:var(--ink);color:#fff;padding:4rem 0 4.5rem}
+.ba .sub{color:#c4ccd0}
+.slide{position:relative;aspect-ratio:16/9;margin-top:1.8rem;overflow:hidden;--x:50%}
+.slide img{position:absolute;inset:0}
+.slide .dull{filter:grayscale(.65) brightness(.72) sepia(.35) contrast(.8) blur(.6px);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.slide i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:var(--towel)}
+.slide span{position:absolute;bottom:.8rem;background:var(--ink);padding:.2rem .7rem;font-weight:600}
+.slide span:first-of-type{left:.8rem}.slide span:last-of-type{right:.8rem}
+.ba input{width:100%;height:44px;accent-color:var(--towel);margin-top:.6rem}
+.shots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;padding-top:4.5rem}
+.shots img{height:clamp(200px,34vw,400px)}
+.book{padding:4.5rem 0 5rem;display:grid;grid-template-columns:1fr 1.2fr;gap:2rem 4rem}
+form{display:grid;gap:1.1rem}
+label{font-weight:600;display:grid;gap:.35rem}
+input[type=text],select{font:inherit;min-height:48px;padding:.6rem .8rem;border:1px solid #6d787e;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+form .btn{justify-self:start}
+footer{border-top:1px solid #b9beb9;padding:1.6rem 0 2.2rem;color:var(--mute);font-size:.98rem}
+@media(max-width:760px){.services,.book{grid-template-columns:1fr;padding:3.25rem 0}.shots{grid-template-columns:1fr 1fr;padding-top:3.25rem}.shots img:first-child{grid-column:1/-1}header nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="note"><span class="wrap" style="display:block">Sample design by Jay Kapadiya. This is not an official website.</span></p>
+<div class="wrap"><header><span class="name" data-name></span>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#book">Book</a></nav></header></div>
+<main>
+<section class="hero">
+<img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1800&q=75&auto=format&fit=crop" width="1800" height="1000" fetchpriority="high" alt="Machine polishing the hood of a blue car">
+<div class="wrap"><h1>A cleaner car, at your door.</h1>
+<p><span data-name></span> brings mobile detailing to <span data-area></span>.</p>
+<a class="btn" href="#book">Book a detail</a></div>
+</section>
+<section class="services wrap" id="services"><div><h2>Services</h2><p class="sub" data-extra></p></div><ul data-services></ul></section>
+<section class="ba" id="work"><div class="wrap"><h2>See the difference</h2>
+<p class="sub">Demo image. Your own before and after photos go here.</p>
+<div class="slide"><img loading="lazy" width="1600" height="900" src="https://images.unsplash.com/photo-1508974239320-0a029497e820?w=1600&q=75&auto=format&fit=crop" alt="Red sports car with clean, glossy paint"><img class="dull" loading="lazy" width="1600" height="900" src="https://images.unsplash.com/photo-1508974239320-0a029497e820?w=1600&q=75&auto=format&fit=crop" alt=""><i></i><span>Before</span><span>After</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div></section>
+<section class="shots wrap" aria-label="Photo gallery">
+<img loading="lazy" width="1000" height="700" src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=1000&q=75&auto=format&fit=crop" alt="Car covered in soap during a wash">
+<img loading="lazy" width="600" height="700" src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=700&q=75&auto=format&fit=crop" alt="Brushing a tire clean">
+<img loading="lazy" width="600" height="700" src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?w=700&q=75&auto=format&fit=crop" alt="Cleaning a car dashboard">
+</section>
+<section class="book wrap" id="book"><div><h2>Book a detail</h2><p class="sub">Fill this in and we'll copy your request, then open Instagram so you can paste and send it.</p></div>
+<form><label>Your vehicle<input type="text" name="car" placeholder="Year, make and model" required maxlength="80"></label>
+<label>Service<select name="service"></select></label>
+<label>Best day<input type="text" name="day" placeholder="For example, Saturday morning" required maxlength="60"></label>
+<button class="btn">Copy and open Instagram</button><p role="status"></p></form></section>
+</main>
+<footer><div class="wrap">Sample made by Jay Kapadiya for <span data-name></span>. Photos from Unsplash. Not published by or affiliated with the business.</div></footer>
+<script>
+// Only businesses listed here can appear, so nobody can put other names on this page.
+const B={
+savoie:["Savoie Detailing","Cypress and Waco, TX","savoiedetailing",["Interior detailing","Exterior detailing","Full detail"]],
+vinh:["Vinh Mobile Detailing","Atlanta, GA","vinh_mobile_detailing",["Interior and exterior detailing","Ceramic coating","Paint correction","Window tinting"]],
+orthox:["Orthox Auto Detailing","Atlanta, GA","orthox_detailing",["Interior deep clean","Exterior detailing","Paint correction"],"Mobile service or drop-off."],
+rollup:["Roll Up Mobile Detailing","Orlando, FL","roll_up_mobile_detailing",["Ceramic coating","Paint correction","Interior and exterior detailing"]],
+immaculate:["Immaculate Mobile Detailing","Tampa Bay, FL","immaculatedetailing727",["Interior detailing","Exterior detailing","Leather conditioning","Pressure washing"]],
+neongleam:["Neon Gleam Detailing","Michigan","neongleam_detailing",["Interior and exterior detailing","Steam cleaning","Stain removal","Odor removal"]],
+reeks:["Reeks Auto Detailing","Columbus, OH","reeksautodetailing",["Interior detailing","Carpet cleaning","Mobile detailing"],"Refer a friend and get 25% off your next detail. A $50 deposit holds your booking."],
+martinez:["Martinez Automotive Detailing","San Antonio, TX","martinezdetailing2024",["Premium hand car wash","Interior detailing","Full detail"]],
+jjs:["JJ's Auto Care","San Antonio, TX","jjsautocaretx",["Ceramic coating","Paint correction","Wheel polish","Interior and exterior detailing"]],
+excellence:["Excellence Detailing","San Antonio, TX","autocraft.excellence",["Interior detailing","Full details","Maintenance plans"],"We come to your home, office or parking lot."],
+zyren:["Zyren Mobile Auto Detailing","Chicago, IL","zyrendetailing",["Interior detailing","Exterior detailing","Deep cleaning"]]};
+const k=new URLSearchParams(location.search).get("for");
+const [name,area,ig,services,extra]=Object.hasOwn(B,k)?B[k]:["Your Detailing Business","your area","",["Interior detailing","Exterior detailing","Ceramic coating","Paint correction"]];
+const $=s=>document.querySelector(s);
+document.title=name+": sample website";
+document.querySelectorAll("[data-name]").forEach(e=>e.textContent=name);
+$("[data-area]").textContent=area;$("[data-extra]").textContent=extra||"We come to you.";
+for(const s of services){const li=document.createElement("li");li.textContent=s;$("[data-services]").append(li);$("select").append(new Option(s))}
+$("input[type=range]").oninput=e=>$(".slide").style.setProperty("--x",e.target.value+"%");
+$("form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),out=$("[role=status]");
+const msg=`Hi ${name}, I'd like to book: ${f.get("service")}. Vehicle: ${f.get("car")}. Best day: ${f.get("day")}.`;
+if(!ig){out.textContent="This demo has no Instagram account connected. Your request: "+msg;return}
+const w=window.open("https://ig.me/m/"+ig,"_blank");
+try{await navigator.clipboard.writeText(msg);out.textContent="Copied. Paste it into the Instagram chat."}catch{out.textContent="Copy this into the Instagram chat: "+msg}
+if(w)w.opener=null};
+</script>
+</body>
+</html>
