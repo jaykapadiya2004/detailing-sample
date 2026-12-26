@@ -246,15 +246,22 @@ weed:["Weeding","Beds cleared by hand, roots included.","beds"],
 hedge:["Hedge and shrub trimming","Shaped, evened up, and the cuttings taken away.","hedge"],
 tree:["Tree trimming","Low, dead and crossing branches removed.","tree"],
 patio:["Patios and walkways","Pavers or stone on a compacted base, so they stay level.","hard"],
+path:["Stepping stones and paths","Stones set level, with rock or turf filled in around them.","hard"],
 wall:["Retaining walls","Holds back a slope and gives you flat ground to use.","hard"],
 wash:["Pressure washing","Algae and grime off the driveway, patio and paths.","hard"],
+turf:["Artificial grass","Ground leveled and compacted, then turf laid and secured at the edges.","lawn"],
+concrete:["Concrete","Formed, poured and finished for patios, paths and slabs.","hard"],
+fence:["Privacy fences","Posts set solid and panels lined up along the yard.","hard"],
+pergola:["Pergolas","A shaded place to sit, anchored to a solid base.","hard"],
 snow:["Snow removal","Driveway and walkways cleared after a storm.","hard"],
 clean:["Yard cleanup","Leaves, branches and overgrowth cleared and hauled off.","all"],
 design:["Landscape design","A plan for the whole yard before anyone digs.","all"]};
 // Only businesses listed here can appear, so nobody can put other names on this page.
 // name, area, instagram, towns, map [lon,lat,spread], services, extra line
 const B={
-bnb:["BNB Landscaping","South Florida","bnblinc",["Cutler Bay","Miami-Dade","Broward","Fort Lauderdale"],[-80.27,25.87,.42],["mow","hedge","clean"]]};
+bnb:["BNB Landscaping","South Florida","bnblinc",["Cutler Bay","Miami-Dade","Broward","Fort Lauderdale"],[-80.27,25.87,.42],["mow","hedge","clean"]],
+rventerprise:["RV Enterprise","El Paso, TX","rv_enterprise21",["El Paso"],[-106.44,31.8,.3],["turf","concrete","patio","fence","pergola"]],
+atfresno:["A.T. Landscaping","Fresno, CA","a.t.landscaping",["Fresno"],[-119.785,36.74,.3],["turf","path","mulch","plant","clean"]]};
 const k=new URLSearchParams(location.search).get("for");
 const [name,area,ig,towns,map,keys,extra]=Object.hasOwn(B,k)?B[k]:["Your Landscaping Business","your area","",["Your city","Nearby towns"],[-98.5,39.8,22],["mow","mulch","hedge","tree","patio","clean"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

@@ -254,6 +254,7 @@ stain:["Stain removal","Spills on seats and carpet, treated by the type of stain
 odor:["Odor removal","Finds and cleans the source of the smell, so it isn't just covered up.","Carpets, seats, vents and the cabin filter area."],
 carpet:["Carpet cleaning","Mud, salt and spills lifted out of the carpet and mats.","Vacuuming, brushing, shampoo and extraction."],
 polish:["Wheel polish","Brake dust off and the shine back on.","Wheel faces, barrels, lug nuts and tires."],
+headlight:["Headlight restoration","Cloudy, yellowed lenses polished clear again.","Sanding, polishing, then a coating to slow the haze coming back."],
 maintenance:["Maintenance plans","Regular visits that keep a detailed car looking detailed.","A repeat wash and interior tidy on a schedule that suits you."],
 deep:["Deep cleaning","For cars that have gone a while, or carry kids, dogs or work gear.","Seams, vents, seat rails, carpets and stains."]};
 // Only businesses listed here can appear, so nobody can put other names on this page.
@@ -273,7 +274,8 @@ huss:["Huss Auto Detailing","Houston, TX","hussautodetailing",["Houston"],[-95.3
 finally:["Finally Car Detailing","Raleigh, NC","finallycardetailing",["Raleigh","Cary"],[-78.7,35.79,.35],["full","interior","exterior"]],
 balance:["Balance Mobile Auto Spa","Charlotte, NC","balanceautospa",["Charlotte"],[-80.843,35.227,.4],["both","correction"]],
 rocketshine:["Rocket Shine Mobile Detailing","the 209 and 916 areas, CA","rocketshine_mobile",["209 area","916 area"],[-121.4,38.27,.65],["interior","exterior","full","correction","ceramic"],"Open Monday to Sunday, 8 AM to 7 PM."],
-kaes:["Kaes Mobile Detailing","St. George, UT","kaes.mobile.detailing",["St. George"],[-113.57,37.1,.3],["ceramic","correction","interior","exterior","maintenance"]]};
+kaes:["Kaes Mobile Detailing","St. George, UT","kaes.mobile.detailing",["St. George"],[-113.57,37.1,.3],["ceramic","correction","interior","exterior","maintenance"]],
+emd:["Elite Mobile Detailing","Sacramento, CA","emd_sacramento",["Sacramento"],[-121.494,38.58,.35],["interior","exterior","headlight"]]};
 const k=new URLSearchParams(location.search).get("for");
 const [name,area,ig,towns,map,keys,extra]=Object.hasOwn(B,k)?B[k]:["Your Detailing Business","your area","",["Your city"],[-98.5,39.8,22],["interior","exterior","ceramic","correction"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -291,7 +293,7 @@ $$("[data-ig]").forEach(a=>ig?a.href="https://ig.me/m/"+ig:a.remove());
 
 /* services: choose a name, see it on the car */
 const V={aston:["1502014335594-c026800f24ee","Brown leather interior of a sports car"],silver:["1606106931154-e644430401aa","Silver Lamborghini Aventador from the side"],huracan:["1552176625-e47ff529b595","Dark Lamborghini Huracan in low light"],merc:["1574124282542-3de3564a63a0","Gray Mercedes convertible under a studio light"],rain:["1508974576580-36a2f92ad3bc","Water beading on a red McLaren"],polish:["1780558852671-e47265577239","Machine polishing a dark hood"],glass:["1789905386396-0856c1fd8ade","Side window of a black car"],seat:["1760689038007-15d30c636eee","Black leather McLaren seat"],spray:["1689182360215-8b124a5b21be","Rinsing a red sports car"],classic:["1780011233561-0e42fa92db70","Clean dashboard and black leather seat"],red:["1797975040185-f348fd640ac1","Red leather sports car seat"],sport:["1797952490446-a2e753574226","Black sports seats"],gold:["1693860629019-b902af3654df","Gold wheel on a dark car"]};
-const PIC={interior:"aston",exterior:"silver",both:"silver",mobile:"merc",full:"huracan",ceramic:"rain",correction:"polish",tint:"glass",leather:"seat",pressure:"spray",steam:"classic",stain:"red",odor:"sport",carpet:"sport",polish:"gold",maintenance:"merc",deep:"classic"};
+const PIC={interior:"aston",exterior:"silver",both:"silver",mobile:"merc",full:"huracan",ceramic:"rain",correction:"polish",tint:"glass",leather:"seat",pressure:"spray",steam:"classic",stain:"red",odor:"sport",carpet:"sport",polish:"gold",headlight:"merc",maintenance:"merc",deep:"classic"};
 const need=t=>$(`#needs [value="${t}"]`),add=$("#info button");let now=0;
 keys.forEach((key,i)=>{
  $("#pick").append(el("label",{},el("input",{type:"radio",name:"service",checked:!i,onchange:()=>pick(i)}),el("span",{textContent:S[key][0]})));
