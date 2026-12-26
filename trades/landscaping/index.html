@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Landscaping: sample website</title>
+<meta name="description" content="A sample website for a landscaping and lawn care business.">
+<meta property="og:title" content="Your sample landscaping website">
+<meta property="og:description" content="A yard plan customers can tap, your work, your service area and quote requests in one place.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1501520158826-76df880863a3?w=1200&h=630&q=75&fm=jpg&fit=crop">
+<meta name="theme-color" content="#14301f">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<!--
+Design read: landscaping for US homeowners, bright daylight style. Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
+The name is mown into the lawn in the first photo, so each business gets its own first screen.
+Yard plan: homeowners point at the part that bothers them; they don't know the trade names.
+Orange is the color of the marking flags crews push into a yard. It marks choices and the one button to press.
+National Park: drawn from the routed wooden signs in US parks. Stripes: the passes a mower leaves.
+-->
+<style>
+:root{--ink:#14271b;--deep:#14301f;--deep2:#193a26;--soft:#4b5c50;--line:#c5d0c0;--paper:#eef2e8;--flag:#cf400e;--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1);--pad:clamp(1.25rem,4vw,4rem);--gap:clamp(4rem,9vw,8rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font:400 1.125rem/1.55 "National Park",Verdana,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.8vw,4.2rem)}h3{font-size:1.4rem}
+p{text-wrap:pretty}
+::selection{background:#cbe89c;color:var(--ink)}input,select{caret-color:var(--flag)}
+a{color:inherit;text-underline-offset:.25em}
+button,input,select{font:inherit;color:inherit}
+a[href],button,select,summary,label,input[type=radio],input[type=checkbox]{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,header :focus-visible,.note :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-999px;z-index:20;background:#fff;padding:.8rem 1rem}.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.5rem;border:0;border-radius:6px;background:var(--flag);color:#fff;font-weight:700;text-decoration:none;text-align:center;transition:background .15s ease,transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
+.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#ab3208}.line:hover{background:#7f9b8440}figure button:hover img{transform:scale(1.03)}.z.has:hover .off{filter:brightness(.93)}}
+.lead{color:var(--soft);max-width:44ch;margin-top:1rem}
+.demo{font-size:1rem;color:var(--soft)}
+.dark{background:var(--deep);color:#fff}
+
+.note{background:var(--paper);padding:.35rem var(--pad);font-size:1rem;display:flex;flex-wrap:wrap;gap:0 1.2rem;justify-content:space-between;align-items:center}
+.note a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.note :focus-visible{outline-color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem var(--pad)}
+.mark{font-size:clamp(1.1rem,1.7vw,1.4rem);font-weight:700;line-height:1.1;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.2rem)}
+nav a:not(.btn){text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px}
+nav .btn{min-height:46px;padding:.5rem 1.2rem}
+#menu{display:none}
+
+.hero{position:relative;overflow:hidden;min-height:max(36rem,calc(100svh - 7.4rem));display:flex;align-items:flex-end;background:#3f8f3f}
+.hero>img{position:absolute;inset:0;object-position:70% 60%}
+.sign{position:absolute;left:var(--pad);top:clamp(1.5rem,5vh,3.5rem);width:max-content;font-size:calc(var(--fs,100)*1px);font-weight:800;line-height:.86;letter-spacing:-.02em;white-space:nowrap;color:#f3ffd2;opacity:.9;mix-blend-mode:hard-light}
+.sign b{display:block;font-weight:inherit;padding-bottom:.06em}
+.pitch{position:relative;background:#fff;padding:clamp(1.5rem,3vw,2.6rem) clamp(1.5rem,3vw,3rem) clamp(1.5rem,3vw,2.6rem) var(--pad);width:min(100%,calc(var(--pad) + 35rem));border-top-right-radius:6px}
+h1{font-size:clamp(2rem,3.4vw,3.2rem)}
+.pitch p{margin:.9rem 0 1.5rem;color:var(--soft);max-width:42ch}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+
+#yard{padding:var(--gap) var(--pad) 0}
+.plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);margin-top:clamp(1.8rem,3.5vw,3rem);align-items:start}
+.plot{position:sticky;top:5.5rem}
+.plot svg{display:block;width:100%;height:auto;max-height:calc(100svh - 7rem);border-radius:6px}
+.z .on{opacity:0;transition:opacity .16s ease}.z.sel .on{opacity:1;transition-duration:.28s}
+.z.has{cursor:pointer}
+.flag{opacity:0;transform:translateY(-46px);transition:transform .16s var(--out),opacity .12s ease;pointer-events:none}.sel .flag{opacity:1;transform:none;transition-duration:.28s,.12s}
+.plot text{font:700 21px "National Park",Verdana,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round;pointer-events:none}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:1.4rem;padding:0 0 .8rem;line-height:1.2}
+.jobs label{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;padding:1rem 0;border-top:1px solid var(--line);align-items:start}
+.jobs label:last-of-type{border-bottom:1px solid var(--line)}
+.jobs strong{font-size:1.25rem;line-height:1.3}.jobs small{font-size:1.0625rem;line-height:1.45;color:var(--soft);grid-column:2}
+.jobs label:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+input[type=checkbox],input[type=radio]{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--flag);flex:none}
+.err{color:#a3210b;font-weight:700;margin-top:.8rem}.err:empty{display:none}
+
+#quote{background:var(--paper);margin-top:var(--gap);padding:var(--gap) var(--pad)}
+.q{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:clamp(2rem,4vw,3.2rem);align-items:start}
+.q fieldset{margin-bottom:2.3rem}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.opts label{display:flex;align-items:center;gap:.65rem;min-height:52px;padding:.6rem 1.1rem;border:2px solid #6f8174;border-radius:6px;font-weight:600;background:#fff}
+.opts label:hover{border-color:var(--ink)}.opts label:has(:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+.opts input{margin:0;width:1.2rem;height:1.2rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.4rem;font-weight:600}
+.field input,.field select{width:100%;min-height:52px;padding:.6rem .9rem;border:2px solid #6f8174;border-radius:6px;background:#fff;font-weight:400}
+.field [aria-invalid]{border-color:#a3210b}
+.card{position:sticky;top:6rem;border-radius:6px;padding:1.8rem}
+.card dl{margin:1.2rem 0}.card dl div{display:grid;grid-template-columns:5.4rem 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid #47624f}
+.card dt{color:#bccdbf}.card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.card .btn{width:100%}
+#done:not(:empty){margin-top:1.2rem}#done p{margin-bottom:1rem}
+#done blockquote{margin:0 0 1rem;padding:1rem;background:var(--deep2);border-radius:6px;overflow-wrap:anywhere;user-select:all}
+
+#work{padding:var(--gap) 0}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.8rem 3rem;padding:0 var(--pad) clamp(2rem,4vw,3.5rem)}
+#shots{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,2.6rem) clamp(.8rem,1.6vw,1.6rem);padding-right:var(--pad)}
+figure{grid-column:span 5}figure:nth-child(1){grid-column:1/9}figure:nth-child(2){grid-column:9/-1;align-self:end}figure:nth-child(3){grid-column:1/6;padding-left:var(--pad)}figure:nth-child(4){grid-column:6/-1}
+figure button{display:block;width:100%;border:0;padding:0;background:var(--paper);overflow:hidden;border-radius:6px;aspect-ratio:4/3}
+figure:nth-child(1) button{aspect-ratio:16/10;border-radius:0 6px 6px 0}figure:nth-child(2) button{aspect-ratio:4/5}figure:nth-child(4) button{aspect-ratio:16/9}
+figure img{transition:transform .5s var(--out)}figure button:active{transform:scale(.985)}figure button{transition:transform .16s var(--out)}
+figcaption{padding:.7rem 0 0;color:var(--soft)}figure:nth-child(1) figcaption{padding-left:var(--pad)}
+dialog{border:0;padding:0;background:var(--deep);color:#fff;margin:auto;width:min(94vw,1200px);max-height:92svh;border-radius:6px}
+dialog::backdrop{background:#0a1a10e6}
+dialog img{height:auto;max-height:72svh;object-fit:contain}
+dialog div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;padding:1rem}dialog span{display:flex;flex-wrap:wrap;gap:.6rem}
+
+.say{padding:clamp(5rem,12vw,11rem) var(--pad);background:repeating-linear-gradient(var(--deep2) 0 5rem,var(--deep) 5rem 10rem)}
+.say p{font-size:clamp(2.1rem,5.6vw,5.4rem);font-weight:700;line-height:1.05;letter-spacing:-.015em;max-width:18ch;text-wrap:balance}
+.say footer{margin-top:2rem;color:#c8d6ca}
+
+#area{display:grid;grid-template-columns:1.5fr 1fr}
+#area>div:last-child{padding:var(--gap) var(--pad)}
+.towns{list-style:none;padding:0;margin:1.6rem 0;font-size:clamp(1.4rem,2.2vw,2rem);font-weight:600}.towns li{padding:.25rem 0}
+.map{position:relative;min-height:28rem;background:var(--paper);overflow:hidden}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.75)}
+
+#questions{padding:var(--gap) var(--pad);max-width:72rem;margin:auto}
+#faq{margin-top:2rem}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:1.5rem;padding:1.2rem 0;font-weight:700;font-size:1.3rem;line-height:1.3}
+summary::-webkit-details-marker{display:none}summary:after{content:"";flex:none;width:1.25rem;height:1.25rem;margin-top:.2rem;background:linear-gradient(var(--flag) 0 0) 50%/100% 3px no-repeat,linear-gradient(var(--flag) 0 0) 50%/3px 100% no-repeat}details[open] summary:after{background-size:100% 3px,3px 0}
+summary:hover{text-decoration:underline;text-decoration-thickness:2px}
+details p{color:var(--soft);max-width:60ch;padding-bottom:1.5rem}
+
+.end{display:grid;grid-template-columns:1fr 1.35fr;align-items:stretch}
+.end>div{padding:var(--gap) var(--pad)}.end .acts{margin-top:2rem}
+.end>img{min-height:30rem}
+.foot{grid-column:1/-1;padding:2rem var(--pad);display:flex;flex-wrap:wrap;gap:.8rem 3rem;justify-content:space-between;border-top:1px solid #47624f}
+.foot p{max-width:66ch;color:#c8d6ca;font-size:1rem}
+.dock{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+/* each line of the name is cut in the opposite direction, like mower passes */
+.sign b{animation:mow 1s calc(.15s + var(--i)*.4s) var(--move) both}
+@keyframes mow{from{clip-path:var(--from)}to{clip-path:inset(-5% -5% -5% -5%)}}
+dialog{transition:opacity .2s var(--out),transform .2s var(--out)}@starting-style{dialog[open]{opacity:0;transform:scale(.97)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:1000px){
+#menu{display:inline-flex;min-height:46px;padding:.4rem 1.1rem}
+nav{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:.5rem var(--pad) 1.5rem}
+nav.open{display:flex}nav a:not(.btn){min-height:54px;font-size:1.25rem;border-bottom:1px solid #47624f}nav .btn{margin-top:1.2rem}
+.q,#area,.end{grid-template-columns:1fr}.card{position:static}
+.end>img{min-height:0;height:60vw;order:-1}
+#area>div:last-child{padding-bottom:var(--gap)}
+}
+@media(max-width:820px){
+.plan{grid-template-columns:1fr}.plot{position:static}.plot svg{max-height:none}.plot text{font-size:30px;stroke-width:8px}
+.hero{min-height:0;flex-direction:column;align-items:stretch}.hero>img{position:static;height:max(19rem,42svh);object-position:78% 60%}
+.pitch{width:100%;border-radius:0}.pitch .btn{flex:1 1 auto;padding-inline:.7rem;white-space:nowrap}
+#shots{gap:1.6rem .8rem}figure:nth-child(n){grid-column:1/-1;padding:0}figure:nth-child(2),figure:nth-child(3){grid-column:span 6}figure:nth-child(2){padding-left:var(--pad)}figure:nth-child(2) button,figure:nth-child(3) button{aspect-ratio:4/5}figure:nth-child(4){padding-left:var(--pad)}
+.dock{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem;padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transition:transform .2s}
+.dock.off{transform:translateY(100%);visibility:hidden}.dock .btn{padding-inline:.5rem}
+.foot{padding-bottom:6.5rem}
+}
+@media(max-width:420px){.two{grid-template-columns:1fr}.card{padding:1.3rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="note"><span>Sample design for <span data-name></span> by Jay Kapadiya. Not the official website.</span><a href="https://ig.me/m/j_kapadiya" target="_blank" rel="noopener">Message Jay about this design</a></p>
+<header>
+<a class="mark" href="#main" data-name></a>
+<button class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="#yard">Services</a><a href="#work">Work</a><a href="#area">Area</a><a href="#questions">Questions</a><a class="btn" href="#quote">Get a quote</a></nav>
+</header>
+
+<main id="main">
+<section class="hero"><img src="https://images.unsplash.com/photo-1501520158826-76df880863a3?w=2000&q=80&auto=format" width="2000" height="1333" fetchpriority="high" alt="A person mowing stripes into a wide green lawn, seen from above">
+<p class="sign" aria-hidden="true"></p>
+<div class="pitch"><h1>Yard work in <span data-area></span>, done for you.</h1><p>Mark what needs doing on the yard plan and send it to us. <span data-extra></span></p><div class="acts"><a class="btn" href="#yard">Start your quote</a><a class="btn line" href="#work">See our work</a></div></div></section>
+
+<form id="q" novalidate>
+<section id="yard"><h2>What needs doing?</h2><p class="lead">Tap the yard or tick the list. Whatever you pick goes into your quote request.</p>
+<div class="plan">
+<div class="plot" aria-hidden="true"><svg viewBox="0 0 800 640" id="plot">
+<defs>
+<pattern id="s0" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path fill="#dfe8d8" d="M0 0h64v64H0z"/><path fill="#d6e1ce" d="M0 0h32v64H0z"/></pattern>
+<pattern id="s1" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path fill="#6fb04c" d="M0 0h64v64H0z"/><path fill="#5b9d3d" d="M0 0h32v64H0z"/></pattern>
+<symbol id="leaf" viewBox="-60 -60 120 120" overflow="visible"><path d="M0-56c17-6 27 6 32 14 15 0 24 14 21 28 11 11 8 28-2 36 0 16-14 25-29 22-10 13-28 13-37 2-15 4-29-6-30-21-13-7-16-24-6-35-5-15 5-29 20-30 6-13 19-19 31-16z"/></symbol>
+</defs>
+<path fill="#c9cfca" d="M0 590h800v50H0z"/>
+<g class="z" data-z="lawn"><path class="off" fill="url(#s0)" d="M0 0h800v590H0z"/><path class="on" fill="url(#s1)" d="M0 0h800v590H0z"/></g>
+<g class="z" data-z="hard"><g class="off" fill="#eceee9" stroke="#aeb9b0" stroke-width="3"><path d="M96 330h134v260H96zM300 70h210v110H300zM420 440h52v150h-52z"/></g><g class="on" fill="#d9c5a4" stroke="#8a6f49" stroke-width="3"><path d="M96 330h134v260H96zM300 70h210v110H300zM420 440h52v150h-52z"/><path fill="none" stroke-width="2.5" d="M96 395h134M96 460h134M96 525h134M163 330v65M130 395v65M197 395v65M163 460v65M130 525v65M197 525v65M300 107h210M300 144h210M352 70v37M405 70v37M457 70v37M326 107v37M378 107v37M430 107v37M482 107v37M352 144v36M405 144v36M457 144v36M420 478h52M420 515h52M420 552h52"/></g></g>
+<g class="z" data-z="beds"><path class="off" fill="#cdd3c4" stroke="#a3ad9d" stroke-width="3" d="M250 440h160v26q-80 26-160 4zM482 440h118v30q-60 22-118-2zM40 40h170q-20 62-88 66-48 4-82 50z"/><g class="on"><path fill="#7b4a2c" d="M250 440h160v26q-80 26-160 4zM482 440h118v30q-60 22-118-2zM40 40h170q-20 62-88 66-48 4-82 50z"/><g fill="#e0527f"><circle cx="275" cy="455" r="9"/><circle cx="335" cy="462" r="9"/><circle cx="392" cy="455" r="9"/><circle cx="515" cy="457" r="9"/><circle cx="574" cy="460" r="9"/><circle cx="70" cy="66" r="11"/><circle cx="128" cy="78" r="11"/></g><g fill="#f4d35e"><circle cx="305" cy="455" r="8"/><circle cx="364" cy="458" r="8"/><circle cx="544" cy="465" r="8"/><circle cx="98" cy="62" r="9"/><circle cx="60" cy="102" r="9"/><circle cx="168" cy="62" r="9"/></g></g></g>
+<path fill="#0000001c" d="M242 208h370v244H242z"/>
+<g stroke="#5d6b61" stroke-width="3" stroke-linejoin="round"><path fill="#f7f8f5" d="M230 190h370v250H230z"/><path fill="#e3e7e1" d="M230 190h370l-115 125H345z"/><path fill="#d3dad2" d="M230 440h370L485 315H345z"/></g>
+<g class="z" data-z="hedge"><g class="off" fill="#c3d0bb" stroke="#98a891" stroke-width="3"><rect x="716" y="30" width="54" height="520" rx="24"/></g><g class="on"><rect fill="#2c6b35" x="716" y="30" width="54" height="520" rx="24"/><path fill="none" stroke="#54974f" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 25" d="M732 56v475M754 68v462"/></g></g>
+<g class="z" data-z="tree"><g class="off" fill="#c9d6c1" stroke="#98a891" stroke-width="3"><use href="#leaf" x="570" y="40" width="130" height="130"/><use href="#leaf" x="30" y="190" width="120" height="120"/><use href="#leaf" x="590" y="480" width="96" height="96"/></g><g class="on" fill="#3d8440" stroke="#235a2b" stroke-width="3"><use href="#leaf" x="570" y="40" width="130" height="130"/><use href="#leaf" x="30" y="190" width="120" height="120"/><use href="#leaf" x="590" y="480" width="96" height="96"/></g></g>
+<g class="z" data-z="all"><path class="on" fill="none" stroke="#cf400e" stroke-width="7" stroke-dasharray="22 14" d="M9 9h782v572H9z"/></g>
+<text x="415" y="322">House</text>
+</svg></div>
+<fieldset class="jobs" id="jobs"><legend>Pick one or more</legend></fieldset>
+</div></section>
+
+<section id="quote"><h2>Get a quote</h2><p class="lead">Your request opens in Instagram, ready to paste and send.</p>
+<div class="q"><div>
+<fieldset><legend>How big is the yard?</legend><div class="opts" id="sizes"></div></fieldset>
+<fieldset><legend>How often?</legend><div class="opts" id="often"></div></fieldset>
+<fieldset><legend>Anything we should know?</legend><div class="opts" id="extras"></div></fieldset>
+<fieldset><legend>Where and when</legend><div class="two">
+<label class="field">ZIP code<input name="zip" maxlength="10" autocomplete="postal-code" aria-describedby="e2"></label>
+<label class="field">Best day to visit<input name="day" type="date"></label></div><p class="err" role="alert" id="e2"></p></fieldset>
+</div>
+<aside class="card dark" aria-label="Your request"><h3>Your request</h3><dl id="sum"></dl><p class="err" role="alert" id="e1" style="color:#ffc2ad;margin:0 0 1rem"></p><button class="btn" id="send"></button><div id="done" role="status"></div></aside>
+</div></section>
+</form>
+
+<section id="work"><div class="whead"><h2>Recent work</h2><p class="demo">Stock photos. Your latest jobs from Instagram go here.</p></div><div id="shots"></div></section>
+
+<section class="say dark" aria-label="Customer review"><p>Your best customer review goes here, in their own words.</p><footer>[Customer name], [their town]. Real Google reviews only.</footer></section>
+
+<section id="area"><div class="map"><iframe loading="lazy" tabindex="-1" width="900" height="600" title="Map of the service area" data-map></iframe></div><div><h2>Where we work</h2><ul class="towns" data-towns></ul><p class="lead">Just outside these areas? Send your ZIP code and ask.</p></div></section>
+
+<section id="questions"><h2>Before you book</h2><div id="faq"></div></section>
+</main>
+
+<div class="end dark"><div><h2>Tell us about your yard.</h2><div class="acts"><a class="btn" href="#yard">Pick your services</a><a class="btn line" data-ig target="_blank" rel="noopener">Message on Instagram</a></div></div>
+<img loading="lazy" width="1600" height="1067" src="https://images.unsplash.com/photo-1781797221329-c3d083ab6d99?w=1600&q=75&auto=format" alt="Gray house behind a freshly striped front lawn">
+<footer class="foot"><strong class="mark" data-name></strong><p>Sample made by Jay Kapadiya. Not published by or affiliated with the business. Photos from <a href="https://unsplash.com/license">Unsplash</a>. Homes and people shown are not connected to the business. Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></footer></div>
+<div class="dock"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-ig target="_blank" rel="noopener">Message</a></div>
+<dialog id="box" aria-label="Photo"><img width="1600" height="1067" alt=""><div><p></p><span><button class="btn line" data-step="-1">Previous</button><button class="btn line" data-step="1">Next</button><button class="btn" data-close>Close</button></span></div></dialog>
+
+<script>
+// service: [name, plain description, part of the yard plan]
+const S={
+mow:["Lawn mowing","Cut, trimmed around the edges, and clippings cleared off the paths.","lawn"],
+edge:["Edging","A clean line where the grass meets beds, paths and the driveway.","lawn"],
+sod:["Sod installation","Old turf out, soil leveled, and new grass laid the same day.","lawn"],
+feed:["Fertilizing and weed control","Treatment matched to your grass type and the season.","lawn"],
+water:["Sprinkler systems","New sprinklers, repairs, and heads moved to where the dry spots are.","lawn"],
+mulch:["Mulch","Weeds out first, then fresh mulch to hold moisture and tidy the beds.","beds"],
+plant:["Planting","Shrubs, flowers and trees chosen for your light, soil and climate.","beds"],
+weed:["Weeding","Beds cleared by hand, roots included.","beds"],
+hedge:["Hedge and shrub trimming","Shaped, evened up, and the cuttings taken away.","hedge"],
+tree:["Tree trimming","Low, dead and crossing branches removed.","tree"],
+patio:["Patios and walkways","Pavers or stone on a compacted base, so they stay level.","hard"],
+wall:["Retaining walls","Holds back a slope and gives you flat ground to use.","hard"],
+wash:["Pressure washing","Algae and grime off the driveway, patio and paths.","hard"],
+snow:["Snow removal","Driveway and walkways cleared after a storm.","hard"],
+clean:["Yard cleanup","Leaves, branches and overgrowth cleared and hauled off.","all"],
+design:["Landscape design","A plan for the whole yard before anyone digs.","all"]};
+// Only businesses listed here can appear, so nobody can put other names on this page.
+// name, area, instagram, towns, map [lon,lat,spread], services, extra line
+const B={};
+const k=new URLSearchParams(location.search).get("for");
+const [name,area,ig,towns,map,keys,extra]=Object.hasOwn(B,k)?B[k]:["Your Landscaping Business","your area","",["Your city","Nearby towns"],[-98.5,39.8,22],["mow","mulch","hedge","tree","patio","clean"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+
+document.title=`${name} | Landscaping in ${area} (sample)`;
+$$("[data-name]").forEach(e=>e.textContent=name);
+$("[data-area]").textContent=area;$("[data-extra]").textContent=extra||"We'll reply with a price.";
+$("[data-towns]").append(...towns.map(t=>el("li",{textContent:t})));
+const [lon,lat,d]=map;$("[data-map]").src=`https://www.openstreetmap.org/export/embed.html?bbox=${lon-d},${lat-d*.7},${lon+d},${lat+d*.7}&layer=mapnik`;
+$$("[data-ig]").forEach(a=>ig?a.href="https://ig.me/m/"+ig:a.remove());
+
+/* yard plan: the list holds the real controls, the drawing is a shortcut to them */
+const q=$("#q"),svg="http://www.w3.org/2000/svg";
+$("#jobs").append(...keys.map(x=>el("label",{},el("input",{type:"checkbox",name:"need",value:x}),el("strong",{textContent:S[x][0]}),el("small",{textContent:S[x][1]}))));
+$("#jobs").append(el("p",{className:"err",id:"e0"}));
+const needs=[...q.querySelectorAll("[name=need]")];
+const Z={lawn:["Lawn",340,562,275,566],hard:["Patio, paths",405,133,480,98],beds:["Beds",112,130,190,72],hedge:["Hedge",700,300,742,190],tree:["Trees",640,112,668,72],all:["",0,0,760,40]};
+$$(".z").forEach(g=>{const id=g.dataset.z,own=needs.filter(n=>S[n.value][2]===id),[t,x,y,fx,fy]=Z[id];
+ const f=document.createElementNS(svg,"g");f.setAttribute("transform",`translate(${fx} ${fy})`);
+ f.innerHTML='<g class="flag"><path stroke="#14271b" stroke-width="4" stroke-linecap="round" d="M0 0v-52"/><path fill="#cf400e" stroke="#fff" stroke-width="2" d="M2-54h40v27H2z"/></g>';g.append(f);
+ if(!own.length)return;
+ g.classList.add("has");
+ if(t){const l=document.createElementNS(svg,"text");l.textContent=t;l.setAttribute("x",x);l.setAttribute("y",y);$("#plot").append(l)}
+ if(id!=="all")g.onclick=()=>{const on=!own.some(n=>n.checked);own.forEach(n=>n.checked=on);sum()}});
+
+/* quote form */
+const opt=(type,n,v,on)=>el("label",{},el("input",{type,name:n,value:v,checked:on}),v);
+$("#sizes").append(...["Small","Medium","Large","Not sure"].map((s,i)=>opt("radio","size",s,i===3)));
+$("#often").append(...["One time","Every week","Every two weeks","Every month"].map((s,i)=>opt("radio","often",s,!i)));
+$("#extras").append(...["Dog in the yard","Locked gate","Steep slope","Very overgrown"].map(x=>opt("checkbox","extra",x,false)));
+const today=new Date(),send=$("#send");send.textContent=ig?"Copy and open Instagram":"Copy request";
+q.day.min=new Date(today-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const read=()=>{const f=new FormData(q),day=f.get("day");return[["Services",f.getAll("need").map(x=>S[x][0]).join(", ")],["Yard",f.get("size")==="Not sure"?"Size not sure":f.get("size")],["How often",f.get("often")],["Notes",f.getAll("extra").join(", ")],["Day",day&&new Date(day+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})],["ZIP code",f.get("zip").trim()]]};
+function sum(){
+ $$(".z").forEach(g=>g.classList.toggle("sel",needs.some(n=>n.checked&&S[n.value][2]===g.dataset.z)));
+ $("#sum").replaceChildren(...[...read(),["Price","[Your prices can show here]"]].map(([a,b])=>el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b||"Not added"}))));
+ $("#done").replaceChildren();
+ if(needs.some(n=>n.checked))$("#e1").textContent=$("#e0").textContent="";
+ if(q.zip.value.trim()){$("#e2").textContent="";q.zip.removeAttribute("aria-invalid")}}
+q.oninput=sum;sum();
+q.onsubmit=async e=>{e.preventDefault();
+ const any=needs.some(n=>n.checked),zip=q.zip.value.trim();
+ $("#e1").textContent=$("#e0").textContent=any?"":"Pick at least one service.";
+ $("#e2").textContent=zip?"":"Add your ZIP code so we know if we can reach you.";
+ zip?q.zip.removeAttribute("aria-invalid"):q.zip.setAttribute("aria-invalid","true");
+ if(!any||!zip){(any?q.zip:needs[0]).focus();return}
+ const msg=`Hi ${name}, I'd like a quote. `+read().filter(r=>r[1]).map(r=>r.join(": ")).join(". ")+".";
+ const copy=navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>1,()=>0):0;
+ if(ig)window.open("https://ig.me/m/"+ig,"_blank","noopener");
+ const ok=await copy;
+ $("#done").replaceChildren(el("p",{textContent:ok?"Copied. Paste this into the Instagram chat and send it:":"We couldn't copy it for you. Select this and paste it into the chat:"}),el("blockquote",{textContent:msg}),ig?el("a",{className:"btn line",href:"https://ig.me/m/"+ig,target:"_blank",rel:"noopener",textContent:"Open the chat again"}):"");
+};
+/* questions: only the ones that fit this business's services */
+const has=(...x)=>x.some(i=>keys.includes(i));
+[[1,"How do I get an accurate price?","Send a few photos that show the whole yard, including slopes, fences and gates. Access changes the price as much as size does."],
+[has("mow"),"How short should my grass be cut?","Take off no more than a third of the blade at a time. Cutting shorter stresses the grass and lets weeds in."],
+[has("mow"),"What happens if it rains?","Wet grass clumps and tears, so mowing usually moves to the next dry day."],
+[has("mulch"),"How deep should mulch be?","Two to three inches suits most beds. Keep it a few inches away from trunks and stems so they don't rot."],
+[has("hedge"),"When should shrubs be trimmed?","Trim spring bloomers right after the flowers fade. Most others do best in late winter or early spring, before new growth."],
+[has("sod"),"How much water does new sod need?","Water it every day for about the first two weeks, then less often and more deeply once it has rooted."],
+[has("patio","wall"),"Do I need a permit?","Sometimes. It depends on your city and on the size or height of the build, so check before work starts."],
+[1,"Do I need to be home?","Usually not. Leave the gate unlocked, keep pets inside, and tell us about anything we should avoid."]
+].filter(x=>x[0]).forEach(([,a,b])=>$("#faq").append(el("details",{},el("summary",{textContent:a}),el("p",{textContent:b}))));
+/* gallery */
+const pic=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format`;
+const G=[["1738193830098-2d92352a1856","Curved lawn, planted beds and a low stone wall"],["1543309959-4d45288d1629","Shaping a shrub with a hedge trimmer"],["1786550028419-2f6696405f60","Petunias and fresh mulch behind a stone edge"],["1790426540560-081e8c62c563","Stepping stones leading to a round paver patio"]];
+const box=$("#box");let at=0;
+const show=i=>{at=(i+G.length)%G.length;const im=box.querySelector("img");im.src=pic(G[at][0],1600);im.alt=G[at][1];box.querySelector("p").textContent=`${G[at][1]} (stock photo)`};
+G.forEach(([id,alt],i)=>{const b=el("button",{type:"button",onclick:()=>{show(i);box.showModal()}},el("img",{loading:"lazy",width:1200,height:800,src:pic(id,1200),alt}));b.setAttribute("aria-label","Enlarge photo: "+alt);$("#shots").append(el("figure",{},b,el("figcaption",{textContent:alt})))});
+box.onclick=e=>{const s=e.target.dataset.step;if(s)show(at+ +s);else if(e.target===box||"close" in e.target.dataset)box.close()};
+box.onkeydown=e=>{if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)};
+/* the name mown into the lawn: short lines, sized to fit the open grass */
+const sign=$(".sign"),short=name.replace(/\b(Landscaping|Landscape|Landscapes|Lawn|Care|Services?|Business|LLC|and|&)(?=\s|$)/g," ").replace(/[&,]/g," ").replace(/\s+/g," ").trim()||name;
+const rows=(name.startsWith("Your ")?"Your name":short).split(" ").reduce((r,w)=>{const l=r.at(-1);l&&(l+" "+w).length<=10?r[r.length-1]=l+" "+w:r.push(w);return r},[]);
+sign.append(...rows.map((t,i)=>{const b=el("b",{textContent:t});b.style.setProperty("--i",i);b.style.setProperty("--from",i%2?"inset(-5% -5% -5% 100%)":"inset(-5% 100% -5% -5%)");return b}));
+const hero=$(".hero"),fit=()=>{sign.style.setProperty("--fs",100);const w=document.documentElement.clientWidth,W=sign.offsetWidth,H=sign.offsetHeight;if(!w||!W)return;
+ const wide=innerWidth>820,room=wide?hero.clientHeight-$(".pitch").offsetHeight-sign.offsetTop-24:hero.querySelector("img").clientHeight*.62;
+ sign.style.setProperty("--fs",Math.max(28,Math.floor(100*Math.min((w-2*sign.offsetLeft)*(wide?.8:1)/W,room/H,wide?3:1.9))))};
+fit();document.fonts.ready.then(fit);document.fonts.addEventListener("loadingdone",fit);new ResizeObserver(fit).observe(hero);
+/* menu, dock */
+const menu=$("#menu"),nav=$("#nav"),toggle=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expanded",o);menu.textContent=o?"Close":"Menu"};
+menu.onclick=()=>toggle(!nav.classList.contains("open"));
+nav.onclick=e=>{if(e.target.closest("a"))toggle(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){toggle(false);menu.focus()}});
+const seen=new Set();const dockIO=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));$(".dock").classList.toggle("off",seen.size>0)},{rootMargin:"-100px 0px -90px"});
+[".hero","#quote",".end"].forEach(s=>dockIO.observe($(s)));
+</script>
+</body>
+</html>
