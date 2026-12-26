@@ -240,6 +240,7 @@ sod:["Sod installation","Old turf out, soil leveled, and new grass laid the same
 feed:["Fertilizing and weed control","Treatment matched to your grass type and the season.","lawn"],
 water:["Sprinkler systems","New sprinklers, repairs, and heads moved to where the dry spots are.","lawn"],
 mulch:["Mulch","Weeds out first, then fresh mulch to hold moisture and tidy the beds.","beds"],
+straw:["Pine straw","Fresh pine straw spread evenly over beds and around trees.","beds"],
 plant:["Planting","Shrubs, flowers and trees chosen for your light, soil and climate.","beds"],
 weed:["Weeding","Beds cleared by hand, roots included.","beds"],
 hedge:["Hedge and shrub trimming","Shaped, evened up, and the cuttings taken away.","hedge"],
@@ -252,7 +253,9 @@ clean:["Yard cleanup","Leaves, branches and overgrowth cleared and hauled off.",
 design:["Landscape design","A plan for the whole yard before anyone digs.","all"]};
 // Only businesses listed here can appear, so nobody can put other names on this page.
 // name, area, instagram, towns, map [lon,lat,spread], services, extra line
-const B={};
+const B={
+foxhollow:["Foxhollow Lawn Care","Charlotte, NC","foxhollowlawns",["Charlotte"],[-80.843,35.227,.4],["mow","mulch","straw","hedge","clean"]],
+bnb:["BNB Landscaping","South Florida","bnblinc",["Cutler Bay","Miami-Dade","Broward","Fort Lauderdale"],[-80.27,25.87,.42],["mow","hedge","clean"]]};
 const k=new URLSearchParams(location.search).get("for");
 const [name,area,ig,towns,map,keys,extra]=Object.hasOwn(B,k)?B[k]:["Your Landscaping Business","your area","",["Your city","Nearby towns"],[-98.5,39.8,22],["mow","mulch","hedge","tree","patio","clean"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
