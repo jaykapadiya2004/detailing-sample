@@ -343,7 +343,8 @@ const say=$("#say");say.replaceChildren(...say.textContent.split(" ").flatMap((w
 /* the name behind the car, sized to fit */
 const sign=$(".sign"),short=name.replace(/\b(Mobile|Auto|Detailing|Care|Business)\b/g,"").replace(/\s+/g," ").trim().toUpperCase();
 sign.firstChild.textContent=short;
-const fit=()=>sign.style.setProperty("--fs",Math.min(19,(innerWidth>1000?90:86)*parseFloat(getComputedStyle(sign).fontSize)/sign.offsetWidth));
+/* no width yet (page loaded hidden): keep the default size, the observer refits later */
+const fit=()=>{if(sign.offsetWidth)sign.style.setProperty("--fs",Math.min(19,(innerWidth>1000?90:86)*parseFloat(getComputedStyle(sign).fontSize)/sign.offsetWidth))};
 fit();document.fonts.ready.then(fit);new ResizeObserver(fit).observe(sign);addEventListener("resize",fit);
 /* menu, dock */
 const menu=$("#menu"),nav=$("#nav"),toggle=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expanded",o);menu.textContent=o?"Close":"Menu"};
